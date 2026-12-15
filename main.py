@@ -1,7 +1,12 @@
-import os;f,=os.listdir('/input');a=open('/input/'+f).read().split()[1:];p=open('/output/'+f[:-2]+'out','w')
-while a:
- r=int(a[0]);a=a[2:];w=len(a[0])+1;g='#'.join(a[:r])+'#'*w;a=a[r:];v={g.find('S'):0};q=[*v]
- for x in q:
-  for y in x-1,x+1,x-w,x+w:
-   if g[y]!='#'and y not in v:v[y]=v[x]+1;q+=y,
- print(v.get(g.find('E'),-1),file=p)
+import os as z
+n,=z.listdir('/input')
+t=open('/input/'+n).read().split()[1:]
+o=open('/output/'+n[:-2]+'out','w')
+while t:
+ h,c=map(int,t[:2]);c+=1;t=t[2:]
+ m='#'.join(t[:h])+'#'*c;t=t[h:]
+ s={m.find('S'):0};b=[*s]
+ for u in b:
+  for k in 1,-1,c,-c:
+   if m[j:=u+k]!='#'and j not in s:s[j]=s[u]+1;b+=j,
+ print(s.get(m.find('E'),-1),file=o)
